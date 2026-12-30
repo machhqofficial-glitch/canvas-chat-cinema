@@ -1,0 +1,1 @@
+revoke all on function public.new_nova_user() from public, anon, authenticated;

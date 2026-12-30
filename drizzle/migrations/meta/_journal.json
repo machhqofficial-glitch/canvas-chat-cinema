@@ -8,6 +8,20 @@
       "when": 1798606858176,
       "tag": "0000_nova_workspace",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798607315763,
+      "tag": "0001_secure_nova_signup_trigger",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798607386362,
+      "tag": "0002_nova_video_completion_leases",
+      "breakpoints": true
     }
   ]
 }

@@ -122,11 +122,13 @@ export type Database = {
       generation_jobs: {
         Row: {
           asset_path: string | null
+          attempts: number
           cost: number
           created_at: string
           error: string | null
           id: string
           kind: string
+          locked_until: string | null
           output: string | null
           prompt: string
           provider_id: string | null
@@ -136,11 +138,13 @@ export type Database = {
         ComputedFields: never
         Insert: {
           asset_path?: string | null
+          attempts?: number
           cost: number
           created_at?: string
           error?: string | null
           id: string
           kind: string
+          locked_until?: string | null
           output?: string | null
           prompt: string
           provider_id?: string | null
@@ -149,11 +153,13 @@ export type Database = {
         }
         Update: {
           asset_path?: string | null
+          attempts?: number
           cost?: number
           created_at?: string
           error?: string | null
           id?: string
           kind?: string
+          locked_until?: string | null
           output?: string | null
           prompt?: string
           provider_id?: string | null
@@ -320,6 +326,25 @@ export type Database = {
         }
         Relationships: []
       }
+      worker_settings: {
+        Row: {
+          id: string
+          pause_reason: string | null
+          paused: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          pause_reason?: string | null
+          paused?: boolean
+        }
+        Update: {
+          id?: string
+          pause_reason?: string | null
+          paused?: boolean
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -329,6 +354,7 @@ export type Database = {
         Args: { _amount: number; _reason: string; _user: string }
         Returns: undefined
       }
+      claim_video: { Args: { _id: string }; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -340,11 +366,13 @@ export type Database = {
         Args: { _id: string; _kind: string; _prompt: string }
         Returns: {
           asset_path: string | null
+          attempts: number
           cost: number
           created_at: string
           error: string | null
           id: string
           kind: string
+          locked_until: string | null
           output: string | null
           prompt: string
           provider_id: string | null

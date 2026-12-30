@@ -20,6 +20,7 @@ import { Route as ApiWorkspaceRouteImport } from './routes/api/workspace'
 import { Route as ChatIdRouteImport } from './routes/chat.$id'
 import { Route as ShareIdRouteImport } from './routes/share.$id'
 import { Route as ApiAssetsIdRouteImport } from './routes/api/assets.$id'
+import { Route as ApiPublicFinishVideosRouteImport } from './routes/api/public/finish-videos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +77,11 @@ const ApiAssetsIdRoute = ApiAssetsIdRouteImport.update({
   path: '/api/assets/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicFinishVideosRoute = ApiPublicFinishVideosRouteImport.update({
+  id: '/api/public/finish-videos',
+  path: '/api/public/finish-videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/chat/$id': typeof ChatIdRoute
   '/share/$id': typeof ShareIdRoute
   '/api/assets/$id': typeof ApiAssetsIdRoute
+  '/api/public/finish-videos': typeof ApiPublicFinishVideosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/chat/$id': typeof ChatIdRoute
   '/share/$id': typeof ShareIdRoute
   '/api/assets/$id': typeof ApiAssetsIdRoute
+  '/api/public/finish-videos': typeof ApiPublicFinishVideosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -116,6 +124,7 @@ export interface FileRoutesById {
   '/chat/$id': typeof ChatIdRoute
   '/share/$id': typeof ShareIdRoute
   '/api/assets/$id': typeof ApiAssetsIdRoute
+  '/api/public/finish-videos': typeof ApiPublicFinishVideosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,6 +140,7 @@ export interface FileRouteTypes {
     | '/chat/$id'
     | '/share/$id'
     | '/api/assets/$id'
+    | '/api/public/finish-videos'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -144,6 +154,7 @@ export interface FileRouteTypes {
     | '/chat/$id'
     | '/share/$id'
     | '/api/assets/$id'
+    | '/api/public/finish-videos'
   id:
     | '__root__'
     | '/'
@@ -157,6 +168,7 @@ export interface FileRouteTypes {
     | '/chat/$id'
     | '/share/$id'
     | '/api/assets/$id'
+    | '/api/public/finish-videos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -171,6 +183,7 @@ export interface RootRouteChildren {
   ChatIdRoute: typeof ChatIdRoute
   ShareIdRoute: typeof ShareIdRoute
   ApiAssetsIdRoute: typeof ApiAssetsIdRoute
+  ApiPublicFinishVideosRoute: typeof ApiPublicFinishVideosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -252,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAssetsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/finish-videos': {
+      id: '/api/public/finish-videos'
+      path: '/api/public/finish-videos'
+      fullPath: '/api/public/finish-videos'
+      preLoaderRoute: typeof ApiPublicFinishVideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -267,6 +287,7 @@ const rootRouteChildren: RootRouteChildren = {
   ChatIdRoute: ChatIdRoute,
   ShareIdRoute: ShareIdRoute,
   ApiAssetsIdRoute: ApiAssetsIdRoute,
+  ApiPublicFinishVideosRoute: ApiPublicFinishVideosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
