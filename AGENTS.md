@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## NovaStudio architecture
+- Use TanStack server functions for reads and authenticated server routes for streaming and media; secrets never enter client modules.
+- Store private app data in Lovable Cloud with protected user_roles; check admin role through the caller client before privileged operations.
+- Reserve generation credits transactionally and claim each job once; polling never starts a second inference.
+- Store generated media privately; expose only explicitly submitted and approved publications.

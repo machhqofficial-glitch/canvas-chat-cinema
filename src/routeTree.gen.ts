@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as ImagesRouteImport } from './routes/images'
+import { Route as PlansRouteImport } from './routes/plans'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as VideoRouteImport } from './routes/video'
+import { Route as ApiWorkspaceRouteImport } from './routes/api/workspace'
+import { Route as ChatIdRouteImport } from './routes/chat.$id'
+import { Route as ShareIdRouteImport } from './routes/share.$id'
+import { Route as ApiAssetsIdRouteImport } from './routes/api/assets.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImagesRoute = ImagesRouteImport.update({
+  id: '/images',
+  path: '/images',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlansRoute = PlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideoRoute = VideoRouteImport.update({
+  id: '/video',
+  path: '/video',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWorkspaceRoute = ApiWorkspaceRouteImport.update({
+  id: '/api/workspace',
+  path: '/api/workspace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatIdRoute = ChatIdRouteImport.update({
+  id: '/chat/$id',
+  path: '/chat/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShareIdRoute = ShareIdRouteImport.update({
+  id: '/share/$id',
+  path: '/share/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAssetsIdRoute = ApiAssetsIdRouteImport.update({
+  id: '/api/assets/$id',
+  path: '/api/assets/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/gallery': typeof GalleryRoute
+  '/images': typeof ImagesRoute
+  '/plans': typeof PlansRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/video': typeof VideoRoute
+  '/api/workspace': typeof ApiWorkspaceRoute
+  '/chat/$id': typeof ChatIdRoute
+  '/share/$id': typeof ShareIdRoute
+  '/api/assets/$id': typeof ApiAssetsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/gallery': typeof GalleryRoute
+  '/images': typeof ImagesRoute
+  '/plans': typeof PlansRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/video': typeof VideoRoute
+  '/api/workspace': typeof ApiWorkspaceRoute
+  '/chat/$id': typeof ChatIdRoute
+  '/share/$id': typeof ShareIdRoute
+  '/api/assets/$id': typeof ApiAssetsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/gallery': typeof GalleryRoute
+  '/images': typeof ImagesRoute
+  '/plans': typeof PlansRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/video': typeof VideoRoute
+  '/api/workspace': typeof ApiWorkspaceRoute
+  '/chat/$id': typeof ChatIdRoute
+  '/share/$id': typeof ShareIdRoute
+  '/api/assets/$id': typeof ApiAssetsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/gallery'
+    | '/images'
+    | '/plans'
+    | '/reset-password'
+    | '/video'
+    | '/api/workspace'
+    | '/chat/$id'
+    | '/share/$id'
+    | '/api/assets/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/gallery'
+    | '/images'
+    | '/plans'
+    | '/reset-password'
+    | '/video'
+    | '/api/workspace'
+    | '/chat/$id'
+    | '/share/$id'
+    | '/api/assets/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/gallery'
+    | '/images'
+    | '/plans'
+    | '/reset-password'
+    | '/video'
+    | '/api/workspace'
+    | '/chat/$id'
+    | '/share/$id'
+    | '/api/assets/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  GalleryRoute: typeof GalleryRoute
+  ImagesRoute: typeof ImagesRoute
+  PlansRoute: typeof PlansRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  VideoRoute: typeof VideoRoute
+  ApiWorkspaceRoute: typeof ApiWorkspaceRoute
+  ChatIdRoute: typeof ChatIdRoute
+  ShareIdRoute: typeof ShareIdRoute
+  ApiAssetsIdRoute: typeof ApiAssetsIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/images': {
+      id: '/images'
+      path: '/images'
+      fullPath: '/images'
+      preLoaderRoute: typeof ImagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plans': {
+      id: '/plans'
+      path: '/plans'
+      fullPath: '/plans'
+      preLoaderRoute: typeof PlansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/video': {
+      id: '/video'
+      path: '/video'
+      fullPath: '/video'
+      preLoaderRoute: typeof VideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/workspace': {
+      id: '/api/workspace'
+      path: '/api/workspace'
+      fullPath: '/api/workspace'
+      preLoaderRoute: typeof ApiWorkspaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat/$id': {
+      id: '/chat/$id'
+      path: '/chat/$id'
+      fullPath: '/chat/$id'
+      preLoaderRoute: typeof ChatIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/share/$id': {
+      id: '/share/$id'
+      path: '/share/$id'
+      fullPath: '/share/$id'
+      preLoaderRoute: typeof ShareIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/assets/$id': {
+      id: '/api/assets/$id'
+      path: '/api/assets/$id'
+      fullPath: '/api/assets/$id'
+      preLoaderRoute: typeof ApiAssetsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  GalleryRoute: GalleryRoute,
+  ImagesRoute: ImagesRoute,
+  PlansRoute: PlansRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  VideoRoute: VideoRoute,
+  ApiWorkspaceRoute: ApiWorkspaceRoute,
+  ChatIdRoute: ChatIdRoute,
+  ShareIdRoute: ShareIdRoute,
+  ApiAssetsIdRoute: ApiAssetsIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
